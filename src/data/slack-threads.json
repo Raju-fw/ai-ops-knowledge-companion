@@ -1,0 +1,186 @@
+{
+  "threads": [
+    {
+      "ts": "1701234567.123456",
+      "text": "Redis memory usage spiking on prod cluster. Seeing 85% memory utilization across all nodes. Need to investigate ASAP.",
+      "user": "U01ABC123",
+      "username": "john.doe",
+      "channel": {
+        "id": "C01234567",
+        "name": "platform"
+      },
+      "thread_ts": "1701234567.123456",
+      "reply_count": 5,
+      "permalink": "https://workspace.slack.com/archives/C01234567/p1701234567123456",
+      "reactions": [
+        { "name": "eyes", "count": 3 },
+        { "name": "fire", "count": 2 }
+      ],
+      "replies": [
+        {
+          "ts": "1701234600.123457",
+          "text": "Looking into it now. Checking the cache eviction policies.",
+          "user": "U01ABC124",
+          "username": "jane.smith"
+        },
+        {
+          "ts": "1701234650.123458",
+          "text": "Found the issue - a background job is loading too much data into cache. Working on a fix.",
+          "user": "U01ABC124",
+          "username": "jane.smith"
+        },
+        {
+          "ts": "1701234700.123459",
+          "text": "Fix deployed. Memory usage dropping back to normal levels.",
+          "user": "U01ABC124",
+          "username": "jane.smith"
+        }
+      ]
+    },
+    {
+      "ts": "1701230000.123450",
+      "text": "Cassandra cluster showing high latency. P99 latency is 500ms, should be under 100ms. @oncall please investigate.",
+      "user": "U01ABC125",
+      "username": "mike.johnson",
+      "channel": {
+        "id": "C01234568",
+        "name": "sre"
+      },
+      "thread_ts": "1701230000.123450",
+      "reply_count": 8,
+      "permalink": "https://workspace.slack.com/archives/C01234568/p1701230000123450",
+      "reactions": [
+        { "name": "alert", "count": 5 }
+      ],
+      "replies": [
+        {
+          "ts": "1701230100.123451",
+          "text": "On it. Checking compaction status and node health.",
+          "user": "U01ABC126",
+          "username": "sarah.lee"
+        },
+        {
+          "ts": "1701230200.123452",
+          "text": "One node is running a major compaction. That's causing the latency spike.",
+          "user": "U01ABC126",
+          "username": "sarah.lee"
+        }
+      ]
+    },
+    {
+      "ts": "1701225000.123445",
+      "text": "Kubernetes pod memory alerts firing for dbaas-api deployment. Multiple pods restarting due to OOMKilled.",
+      "user": "U01ABC127",
+      "username": "alex.chen",
+      "channel": {
+        "id": "C01234569",
+        "name": "alerts"
+      },
+      "thread_ts": "1701225000.123445",
+      "reply_count": 12,
+      "permalink": "https://workspace.slack.com/archives/C01234569/p1701225000123445",
+      "reactions": [
+        { "name": "rotating_light", "count": 4 },
+        { "name": "fire", "count": 3 }
+      ],
+      "replies": [
+        {
+          "ts": "1701225100.123446",
+          "text": "Increasing memory limits to 2Gi. Deploying now.",
+          "user": "U01ABC128",
+          "username": "chris.park"
+        },
+        {
+          "ts": "1701225200.123447",
+          "text": "Deployment complete. Pods are stable now.",
+          "user": "U01ABC128",
+          "username": "chris.park"
+        }
+      ]
+    },
+    {
+      "ts": "1701220000.123440",
+      "text": "Cloudflare WAF blocking legitimate traffic. Getting reports from customers about 403 errors.",
+      "user": "U01ABC129",
+      "username": "emily.davis",
+      "channel": {
+        "id": "C01234570",
+        "name": "incidents"
+      },
+      "thread_ts": "1701220000.123440",
+      "reply_count": 6,
+      "permalink": "https://workspace.slack.com/archives/C01234570/p1701220000123440",
+      "reactions": [
+        { "name": "warning", "count": 2 }
+      ],
+      "replies": [
+        {
+          "ts": "1701220100.123441",
+          "text": "Checking WAF rules now. Looks like a new rule is too aggressive.",
+          "user": "U01ABC130",
+          "username": "david.wilson"
+        },
+        {
+          "ts": "1701220200.123442",
+          "text": "Adjusted the rule. Traffic should be flowing normally now.",
+          "user": "U01ABC130",
+          "username": "david.wilson"
+        }
+      ]
+    },
+    {
+      "ts": "1701215000.123435",
+      "text": "ScyllaDB compaction falling behind. Need to tune compaction strategy for better performance.",
+      "user": "U01ABC131",
+      "username": "lisa.brown",
+      "channel": {
+        "id": "C01234567",
+        "name": "platform"
+      },
+      "thread_ts": "1701215000.123435",
+      "reply_count": 4,
+      "permalink": "https://workspace.slack.com/archives/C01234567/p1701215000123435",
+      "reactions": [
+        { "name": "thinking_face", "count": 2 }
+      ],
+      "replies": [
+        {
+          "ts": "1701215100.123436",
+          "text": "Let's switch to TWCS for time-series data. Should help with compaction.",
+          "user": "U01ABC132",
+          "username": "tom.anderson"
+        }
+      ]
+    },
+    {
+      "ts": "1701210000.123430",
+      "text": "ClickHouse query performance degraded. Queries taking 10x longer than usual.",
+      "user": "U01ABC133",
+      "username": "rachel.green",
+      "channel": {
+        "id": "C01234568",
+        "name": "sre"
+      },
+      "thread_ts": "1701210000.123430",
+      "reply_count": 7,
+      "permalink": "https://workspace.slack.com/archives/C01234568/p1701210000123430",
+      "reactions": [
+        { "name": "chart_with_downwards_trend", "count": 3 }
+      ],
+      "replies": [
+        {
+          "ts": "1701210100.123431",
+          "text": "Checking query logs and table statistics.",
+          "user": "U01ABC134",
+          "username": "kevin.white"
+        },
+        {
+          "ts": "1701210200.123432",
+          "text": "Found it - missing index on frequently queried column. Adding index now.",
+          "user": "U01ABC134",
+          "username": "kevin.white"
+        }
+      ]
+    }
+  ]
+}

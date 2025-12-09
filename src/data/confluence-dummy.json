@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "12345",
+      "title": "Database Connection Timeout - Troubleshooting Guide",
+      "body": {
+        "view": {
+          "value": "<p>When experiencing database connection timeouts, follow these steps: 1. Check connection pool settings 2. Verify network connectivity 3. Review database logs 4. Increase timeout values if needed</p>"
+        }
+      },
+      "space": {
+        "name": "Engineering"
+      },
+      "version": {
+        "when": "2024-11-15T10:30:00.000Z"
+      },
+      "_links": {
+        "webui": "/display/ENG/Database-Timeout"
+      }
+    },
+    {
+      "id": "12346",
+      "title": "API Rate Limiting Best Practices",
+      "body": {
+        "view": {
+          "value": "<p>Implement exponential backoff and circuit breaker patterns to handle rate limiting gracefully. Use retry logic with increasing delays.</p>"
+        }
+      },
+      "space": {
+        "name": "Platform"
+      },
+      "version": {
+        "when": "2024-10-28T14:20:00.000Z"
+      },
+      "_links": {
+        "webui": "/display/PLAT/Rate-Limiting"
+      }
+    },
+    {
+      "id": "12347",
+      "title": "Deployment Runbook - Production",
+      "body": {
+        "view": {
+          "value": "<p>Production deployment checklist: 1. Run tests 2. Create backup 3. Deploy to staging first 4. Monitor metrics 5. Rollback plan ready</p>"
+        }
+      },
+      "space": {
+        "name": "Operations"
+      },
+      "version": {
+        "when": "2024-11-20T09:15:00.000Z"
+      },
+      "_links": {
+        "webui": "/display/OPS/Deployment-Runbook"
+      }
+    }
+  ]
+}

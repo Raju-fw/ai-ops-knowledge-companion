@@ -1,0 +1,285 @@
+{
+  "name": "Ops Companion - Slack Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ops-companion",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-node",
+      "name": "Webhook - Slack Command",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "ops-companion-webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "🔍 Searching... please wait",
+        "options": {}
+      },
+      "id": "immediate-response",
+      "name": "Immediate Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Parse Slack slash command payload\nconst body = $input.item.json.body;\n\n// Extract data from Slack payload\nconst query = body.text || '';\nconst responseUrl = body.response_url || '';\nconst userId = body.user_id || '';\nconst userName = body.user_name || '';\nconst channelId = body.channel_id || '';\n\nreturn {\n  json: {\n    query: query.trim(),\n    responseUrl: responseUrl,\n    userId: userId,\n    userName: userName,\n    channelId: channelId,\n    timestamp: new Date().toISOString()\n  }\n};"
+      },
+      "id": "parse-payload",
+      "name": "Parse Slack Payload",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Dummy Confluence Data\nconst confluenceData = [\n  {\n    \"title\": \"Redis Memory High Usage - Troubleshooting\",\n    \"body\": \"Steps to debug Redis maxmemory issues: 1. Check memory usage with INFO memory. 2. Review eviction policy. 3. Analyze key distribution. 4. Check for memory leaks in application code.\",\n    \"tags\": [\"redis\", \"memory\", \"cache\", \"troubleshooting\"],\n    \"url\": \"https://confluence.example.com/redis-memory\",\n    \"lastModified\": \"2024-12-01\"\n  },\n  {\n    \"title\": \"5xx API Spike RCA Template\",\n    \"body\": \"When API receives high latency from backend services: 1. Check service health. 2. Review error logs. 3. Analyze traffic patterns. 4. Check database connections. 5. Review recent deployments.\",\n    \"tags\": [\"5xx\", \"api\", \"backend\", \"rca\", \"incident\"],\n    \"url\": \"https://confluence.example.com/5xx-rca\",\n    \"lastModified\": \"2024-11-28\"\n  },\n  {\n    \"title\": \"Login Failure Incident Playbook\",\n    \"body\": \"Troubleshooting login authentication failures: 1. Check auth service status. 2. Verify database connectivity. 3. Review session management. 4. Check rate limiting. 5. Analyze user reports.\",\n    \"tags\": [\"auth\", \"login\", \"timeout\", \"authentication\"],\n    \"url\": \"https://confluence.example.com/login-playbook\",\n    \"lastModified\": \"2024-12-05\"\n  },\n  {\n    \"title\": \"Database Connection Timeout Resolution\",\n    \"body\": \"Steps to resolve database connection timeouts: 1. Check connection pool settings. 2. Verify network connectivity. 3. Review slow queries. 4. Check database server load. 5. Analyze connection leaks.\",\n    \"tags\": [\"database\", \"timeout\", \"connection\", \"performance\"],\n    \"url\": \"https://confluence.example.com/db-timeout\",\n    \"lastModified\": \"2024-11-30\"\n  },\n  {\n    \"title\": \"Kubernetes Pod CrashLoopBackOff Guide\",\n    \"body\": \"Debugging CrashLoopBackOff: 1. Check pod logs. 2. Review resource limits. 3. Verify image availability. 4. Check configuration. 5. Review health checks.\",\n    \"tags\": [\"kubernetes\", \"pod\", \"crashloop\", \"k8s\"],\n    \"url\": \"https://confluence.example.com/k8s-crashloop\",\n    \"lastModified\": \"2024-12-03\"\n  },\n  {\n    \"title\": \"Deployment Failure Rollback Procedure\",\n    \"body\": \"Steps for deployment rollback: 1. Identify failed deployment. 2. Check rollback eligibility. 3. Execute rollback command. 4. Verify service health. 5. Document incident.\",\n    \"tags\": [\"deployment\", \"rollback\", \"failure\", \"cicd\"],\n    \"url\": \"https://confluence.example.com/deployment-rollback\",\n    \"lastModified\": \"2024-12-02\"\n  }\n];\n\nconst query = $input.item.json.query.toLowerCase();\nconst queryWords = query.split(/\\s+/);\n\n// Filter and score Confluence documents\nconst scoredDocs = confluenceData.map(doc => {\n  let score = 0;\n  const titleLower = doc.title.toLowerCase();\n  const bodyLower = doc.body.toLowerCase();\n  const tagsLower = doc.tags.join(' ').toLowerCase();\n  \n  // Score based on matches\n  queryWords.forEach(word => {\n    if (titleLower.includes(word)) score += 10;\n    if (tagsLower.includes(word)) score += 5;\n    if (bodyLower.includes(word)) score += 2;\n  });\n  \n  return { ...doc, score };\n});\n\n// Filter out zero scores and sort\nconst results = scoredDocs\n  .filter(doc => doc.score > 0)\n  .sort((a, b) => b.score - a.score)\n  .slice(0, 3);\n\nreturn results.map(doc => ({ json: doc }));"
+      },
+      "id": "confluence-search",
+      "name": "Search Confluence (Dummy)",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [850, 200]
+    },
+    {
+      "parameters": {
+        "url": "https://slack.com/api/search.messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $node[\"Parse Slack Payload\"].json.query }}"
+            },
+            {
+              "name": "count",
+              "value": "10"
+            },
+            {
+              "name": "sort",
+              "value": "timestamp"
+            },
+            {
+              "name": "sort_dir",
+              "value": "desc"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "slack-search",
+      "name": "Search Slack Messages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [850, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "slack-bot-token",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://{{ $env.FRESHSERVICE_DOMAIN }}.freshservice.com/api/v2/tickets",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ \"subject:'\" + $node[\"Parse Slack Payload\"].json.query + \"' OR description:'\" + $node[\"Parse Slack Payload\"].json.query + \"'\" }}"
+            },
+            {
+              "name": "per_page",
+              "value": "10"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "freshservice-search",
+      "name": "Search Freshservice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [850, 400],
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "freshservice-api",
+          "name": "Freshservice API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "multiplex",
+        "options": {}
+      },
+      "id": "merge-results",
+      "name": "Merge Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Format results for Slack\nconst query = $node[\"Parse Slack Payload\"].json.query;\nconst confluenceResults = $node[\"Search Confluence (Dummy)\"].json || [];\nconst slackResults = $node[\"Search Slack Messages\"].json?.messages?.matches || [];\nconst freshserviceResults = $node[\"Search Freshservice\"].json?.tickets || [];\n\n// Build Slack blocks\nconst blocks = [\n  {\n    \"type\": \"header\",\n    \"text\": {\n      \"type\": \"plain_text\",\n      \"text\": \"🔍 Ops Companion Results\",\n      \"emoji\": true\n    }\n  },\n  {\n    \"type\": \"section\",\n    \"text\": {\n      \"type\": \"mrkdwn\",\n      \"text\": `*Query:* ${query}`\n    }\n  },\n  {\n    \"type\": \"divider\"\n  }\n];\n\n// Add Confluence results\nif (Array.isArray(confluenceResults) && confluenceResults.length > 0) {\n  blocks.push({\n    \"type\": \"section\",\n    \"text\": {\n      \"type\": \"mrkdwn\",\n      \"text\": \"*📘 Confluence Documents*\"\n    }\n  });\n  \n  confluenceResults.slice(0, 3).forEach((doc, idx) => {\n    const snippet = doc.body.substring(0, 150) + '...';\n    blocks.push({\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": `${idx + 1}. *<${doc.url}|${doc.title}>*\\n${snippet}\\n_Tags: ${doc.tags.join(', ')}_`\n      }\n    });\n  });\n  \n  blocks.push({ \"type\": \"divider\" });\n}\n\n// Add Freshservice results\nif (Array.isArray(freshserviceResults) && freshserviceResults.length > 0) {\n  blocks.push({\n    \"type\": \"section\",\n    \"text\": {\n      \"type\": \"mrkdwn\",\n      \"text\": \"*🎟 Freshservice Tickets*\"\n    }\n  });\n  \n  freshserviceResults.slice(0, 3).forEach((ticket, idx) => {\n    const priority = ticket.priority === 4 ? '🔴 Critical' : \n                     ticket.priority === 3 ? '🟠 High' : \n                     ticket.priority === 2 ? '🟡 Medium' : '🟢 Low';\n    const status = ticket.status === 2 ? 'Open' : \n                   ticket.status === 3 ? 'Pending' : \n                   ticket.status === 4 ? 'Resolved' : 'Closed';\n    \n    blocks.push({\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": `${idx + 1}. *Ticket #${ticket.id}*\\n${ticket.subject}\\nPriority: ${priority} | Status: ${status}`\n      },\n      \"accessory\": {\n        \"type\": \"button\",\n        \"text\": {\n          \"type\": \"plain_text\",\n          \"text\": \"View Ticket\"\n        },\n        \"url\": `https://${process.env.FRESHSERVICE_DOMAIN}.freshservice.com/helpdesk/tickets/${ticket.id}`\n      }\n    });\n  });\n  \n  blocks.push({ \"type\": \"divider\" });\n}\n\n// Add Slack results\nif (Array.isArray(slackResults) && slackResults.length > 0) {\n  blocks.push({\n    \"type\": \"section\",\n    \"text\": {\n      \"type\": \"mrkdwn\",\n      \"text\": \"*💬 Slack Discussions*\"\n    }\n  });\n  \n  slackResults.slice(0, 3).forEach((msg, idx) => {\n    const text = msg.text?.substring(0, 150) + '...' || 'No preview';\n    const channel = msg.channel?.name || 'unknown';\n    const user = msg.username || 'unknown';\n    \n    blocks.push({\n      \"type\": \"section\",\n      \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": `${idx + 1}. *#${channel}* - @${user}\\n${text}`\n      },\n      \"accessory\": {\n        \"type\": \"button\",\n        \"text\": {\n          \"type\": \"plain_text\",\n          \"text\": \"View Thread\"\n        },\n        \"url\": msg.permalink || '#'\n      }\n    });\n  });\n  \n  blocks.push({ \"type\": \"divider\" });\n}\n\n// No results message\nif ((!confluenceResults || confluenceResults.length === 0) && \n    (!freshserviceResults || freshserviceResults.length === 0) && \n    (!slackResults || slackResults.length === 0)) {\n  blocks.push({\n    \"type\": \"section\",\n    \"text\": {\n      \"type\": \"mrkdwn\",\n      \"text\": \"❌ *No matches found*\\nTry refining your search query or check if the services are configured correctly.\"\n    }\n  });\n}\n\n// Footer\nblocks.push({\n  \"type\": \"context\",\n  \"elements\": [\n    {\n      \"type\": \"mrkdwn\",\n      \"text\": `_Searched at ${new Date().toLocaleString()}_`\n    }\n  ]\n});\n\nreturn {\n  json: {\n    responseUrl: $node[\"Parse Slack Payload\"].json.responseUrl,\n    blocks: blocks,\n    text: `Results for: ${query}`\n  }\n};"
+      },
+      "id": "format-response",
+      "name": "Format Slack Response",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.responseUrl }}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "blocks",
+              "value": "={{ JSON.stringify($json.blocks) }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "response_type",
+              "value": "in_channel"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "send-to-slack",
+      "name": "Send to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [1450, 300]
+    }
+  ],
+  "connections": {
+    "Webhook - Slack Command": {
+      "main": [
+        [
+          {
+            "node": "Immediate Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Immediate Response": {
+      "main": [
+        [
+          {
+            "node": "Parse Slack Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Slack Payload": {
+      "main": [
+        [
+          {
+            "node": "Search Confluence (Dummy)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search Slack Messages",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search Freshservice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Confluence (Dummy)": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Slack Messages": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Search Freshservice": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge Results": {
+      "main": [
+        [
+          {
+            "node": "Format Slack Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Slack Response": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2024-12-09T00:00:00.000Z",
+  "versionId": "1"
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Redis Memory High Usage - Troubleshooting",
+    "body": "Steps to debug Redis maxmemory issues: 1. Check memory usage with INFO memory command. 2. Review eviction policy configuration. 3. Analyze key distribution and TTL settings. 4. Check for memory leaks in application code. 5. Consider scaling Redis cluster or adding more memory.",
+    "tags": ["redis", "memory", "cache", "troubleshooting", "performance"],
+    "url": "https://confluence.example.com/redis-memory",
+    "lastModified": "2024-12-01",
+    "author": "Platform Team"
+  },
+  {
+    "title": "5xx API Spike RCA Template",
+    "body": "When API receives high latency from backend services: 1. Check service health dashboards. 2. Review error logs in Splunk/ELK. 3. Analyze traffic patterns and rate limits. 4. Check database connections and query performance. 5. Review recent deployments and rollback if needed. 6. Scale services if capacity issue.",
+    "tags": ["5xx", "api", "backend", "rca", "incident", "http"],
+    "url": "https://confluence.example.com/5xx-rca",
+    "lastModified": "2024-11-28",
+    "author": "SRE Team"
+  },
+  {
+    "title": "Login Failure Incident Playbook",
+    "body": "Troubleshooting login authentication failures: 1. Check auth service status and health. 2. Verify database connectivity for user store. 3. Review session management and Redis cache. 4. Check rate limiting and IP blocking. 5. Analyze user reports and error patterns. 6. Review recent auth service deployments.",
+    "tags": ["auth", "login", "timeout", "authentication", "session"],
+    "url": "https://confluence.example.com/login-playbook",
+    "lastModified": "2024-12-05",
+    "author": "Security Team"
+  },
+  {
+    "title": "Database Connection Timeout Resolution",
+    "body": "Steps to resolve database connection timeouts: 1. Check connection pool settings and max connections. 2. Verify network connectivity between app and database. 3. Review slow queries and optimize indexes. 4. Check database server load and CPU usage. 5. Analyze connection leaks in application code. 6. Consider read replicas for read-heavy workloads.",
+    "tags": ["database", "timeout", "connection", "performance", "mysql", "postgres"],
+    "url": "https://confluence.example.com/db-timeout",
+    "lastModified": "2024-11-30",
+    "author": "Database Team"
+  },
+  {
+    "title": "Kubernetes Pod CrashLoopBackOff Guide",
+    "body": "Debugging CrashLoopBackOff: 1. Check pod logs with kubectl logs. 2. Review resource limits (CPU/memory). 3. Verify container image availability. 4. Check configuration and environment variables. 5. Review liveness and readiness probes. 6. Check for application startup errors.",
+    "tags": ["kubernetes", "pod", "crashloop", "k8s", "container", "docker"],
+    "url": "https://confluence.example.com/k8s-crashloop",
+    "lastModified": "2024-12-03",
+    "author": "Platform Team"
+  },
+  {
+    "title": "Deployment Failure Rollback Procedure",
+    "body": "Steps for deployment rollback: 1. Identify failed deployment in CI/CD pipeline. 2. Check rollback eligibility and previous version. 3. Execute rollback command via kubectl or deployment tool. 4. Verify service health and metrics. 5. Document incident and root cause. 6. Schedule post-mortem meeting.",
+    "tags": ["deployment", "rollback", "failure", "cicd", "release"],
+    "url": "https://confluence.example.com/deployment-rollback",
+    "lastModified": "2024-12-02",
+    "author": "DevOps Team"
+  },
+  {
+    "title": "Cassandra High Latency Troubleshooting",
+    "body": "Resolving Cassandra latency issues: 1. Check compaction status and pending tasks. 2. Review read/write latency metrics. 3. Analyze query patterns and table schemas. 4. Check node health and disk I/O. 5. Review replication factor and consistency levels. 6. Consider adding nodes or optimizing queries.",
+    "tags": ["cassandra", "latency", "performance", "database", "nosql"],
+    "url": "https://confluence.example.com/cassandra-latency",
+    "lastModified": "2024-11-25",
+    "author": "Database Team"
+  },
+  {
+    "title": "Cloudflare WAF False Positive Resolution",
+    "body": "Handling Cloudflare WAF blocking legitimate traffic: 1. Identify blocked requests in Cloudflare logs. 2. Review WAF rule that triggered block. 3. Analyze request patterns and user agents. 4. Create exception rule if legitimate. 5. Test with affected users. 6. Monitor for false negatives.",
+    "tags": ["cloudflare", "waf", "security", "firewall", "403"],
+    "url": "https://confluence.example.com/cloudflare-waf",
+    "lastModified": "2024-12-04",
+    "author": "Security Team"
+  },
+  {
+    "title": "ScyllaDB Compaction Strategy Guide",
+    "body": "Optimizing ScyllaDB compaction: 1. Review current compaction strategy. 2. Analyze table workload patterns. 3. Choose appropriate strategy (STCS, LCS, TWCS). 4. Configure compaction parameters. 5. Monitor compaction performance. 6. Adjust based on metrics.",
+    "tags": ["scylladb", "compaction", "performance", "database", "nosql"],
+    "url": "https://confluence.example.com/scylla-compaction",
+    "lastModified": "2024-11-27",
+    "author": "Database Team"
+  },
+  {
+    "title": "ClickHouse Query Optimization",
+    "body": "Improving ClickHouse query performance: 1. Analyze query execution plan. 2. Add appropriate indexes. 3. Optimize table partitioning. 4. Review data types and compression. 5. Use materialized views for common queries. 6. Monitor query statistics.",
+    "tags": ["clickhouse", "query", "optimization", "performance", "database"],
+    "url": "https://confluence.example.com/clickhouse-optimization",
+    "lastModified": "2024-12-06",
+    "author": "Analytics Team"
+  },
+  {
+    "title": "Consumer Lag Monitoring and Resolution",
+    "body": "Handling Kafka consumer lag: 1. Identify lagging consumer groups. 2. Check consumer health and processing rate. 3. Review partition distribution. 4. Analyze message processing time. 5. Scale consumers if needed. 6. Optimize message processing logic.",
+    "tags": ["kafka", "consumer", "lag", "streaming", "performance"],
+    "url": "https://confluence.example.com/consumer-lag",
+    "lastModified": "2024-11-29",
+    "author": "Data Platform Team"
+  },
+  {
+    "title": "API Gateway Rate Limiting Configuration",
+    "body": "Configuring API gateway rate limits: 1. Analyze traffic patterns. 2. Define rate limit tiers. 3. Configure per-user and per-IP limits. 4. Set up burst allowances. 5. Implement graceful degradation. 6. Monitor rate limit hits.",
+    "tags": ["api", "gateway", "rate-limit", "throttling", "performance"],
+    "url": "https://confluence.example.com/api-rate-limiting",
+    "lastModified": "2024-12-07",
+    "author": "API Team"
+  }
+]
